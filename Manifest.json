@@ -1,0 +1,20 @@
+
+{
+  "name": "Intraday Scanner V2.0",
+  "short_name": "Intraday Scanner",
+  "description": "Mobile Intraday Paper Trading Scanner",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
