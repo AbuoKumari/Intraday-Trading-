@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Intraday Scanner Paper Trading App">
+  <title>Intraday Scanner V2.0</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      background: #1e293b;
+      padding: 18px;
+      border-radius: 14px;
+      margin: 15px 0;
+    }
+    h1 { color: #34d399; font-size: 25px; }
+    .muted { color: #94a3b8; }
+    .price { font-size: 30px; font-weight: bold; }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #10b981;
+      color: #06251c;
+      font-weight: bold;
+    }
+    .warning { color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <h1>📈 Intraday Scanner V2.0</h1>
+  <p class="muted">Mobile Paper Trading Dashboard</p>
+
+  <div class="card">
+    <h3>Account Balance</h3>
+    <div class="price" id="balance">₹1,000</div>
+    <p class="muted">Virtual money only</p>
+  </div>
+
+  <div class="card">
+    <h3>Stock Scanner</h3>
+    <p class="warning">DEMO DATA – Not live market prices</p>
+    <label>Stock Symbol</label>
+    <input id="symbol" value="RELIANCE">
+    <label>Demo Entry Price (₹)</label>
+    <input id="entry" type="number" value="100">
+    <label>Stop Loss (₹)</label>
+    <input id="stop" type="number" value="98">
+    <label>Target (₹)</label>
+    <input id="target" type="number" value="104">
+    <button onclick="analyze()">Analyze Trade</button>
+    <h3 id="signal">WAIT</h3>
+    <p id="result">Enter prices to calculate risk.</p>
+  </div>
+
+  <div class="card">
+    <h3>Paper Trade History</h3>
+    <p id="history">No trades recorded.</p>
+  </div>
+
+  <script>
+    function analyze() {
+      const symbol = document.getElementById("symbol").value.trim();
+      const entry = Number(document.getElementById("entry").value);
+      const stop = Number(document.getElementById("stop").value);
+      const target = Number(document.getElementById("target").value);
+
+      if (!symbol || !entry || !stop || !target ||
+          stop >= entry || target <= entry) {
+        alert("Please enter valid prices. Stop must be below entry and target above entry.");
+        return;
+      }
+
+      const risk = entry - stop;
+      const reward = target - entry;
+      const ratio = reward / risk;
+
+      document.getElementById("signal").textContent =
+        ratio >= 2 ? "PAPER BUY SETUP" : "WAIT";
+      document.getElementById("result").textContent =
+        "Symbol: " + symbol +
+        " | Risk: ₹" + risk.toFixed(2) +
+        " | Potential reward: ₹" + reward.toFixed(2) +
+        " | Risk/Reward: 1:" + ratio.toFixed(2);
+    }
+  </script>
+</body>
+</html>
